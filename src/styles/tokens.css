@@ -1,0 +1,30 @@
+:root {
+  /* Premium Warm Minimal — Elegant Institutional Palette */
+  --mitaoe-navy: #172B4D;
+  --mitaoe-blue: #52677F;
+  --mitaoe-sky: #52677F;
+  --mitaoe-bronze: #A68B65;
+  --mitaoe-brand-tint: #F7F5F0;
+  --mitaoe-brand-tint-strong: #EDE9E0;
+
+  /* Warm Neutral & Subtle Glass Surfaces */
+  --mitaoe-bg-page: #F7F5F0;
+  --mitaoe-bg-card: rgba(255, 255, 255, 0.92);
+  --mitaoe-bg-elevated: rgba(255, 255, 255, 0.95);
+  --mitaoe-text-primary: #343A40;
+  --mitaoe-text-secondary: #858585;
+  --mitaoe-border: #D8D2C7;
+  --mitaoe-glass-border: rgba(216, 210, 199, 0.85);
+  --mitaoe-blur: 8px;
+
+  /* Semantic Status Colors (Harmonized with Warm Minimal) */
+  --mitaoe-success: #2F6F5E;
+  --mitaoe-success-bg: #EEF6F3;
+  --mitaoe-warning: #B57B24;
+  --mitaoe-warning-bg: #FCF6EA;
+  --mitaoe-danger: #B83A3A;
+  --mitaoe-danger-bg: #FDF0F0;
+
+  /* Layout Metrics */
+  --header-height: 4rem;
+}
