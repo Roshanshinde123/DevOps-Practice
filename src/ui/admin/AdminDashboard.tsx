@@ -34,8 +34,6 @@ interface AdminDashboardProps {
   onNavigateToCoordinator: () => void;
   onNavigateToBeneficiary?: () => void;
 }
-
-// Utility to safely mask phone numbers for privacy
 function maskPhoneNumber(phone: string): string {
   if (!phone || phone.length < 8) return phone;
   const digits = phone.replace(/[^0-9]/g, '');
