@@ -1,42 +1,37 @@
-name: Deploy static site to Github Pages
+name: Deploy Static Site to GitHub Pages
+
 on:
   push:
-    branches:
-    workflow_dispatch: null
-  permissions:
-    content : read
-    pages: write
-    id-token: write
+    branches: [ main ]
+  workflow_dispatch:
 
-  concurrency:
-    group: pages
-    cancel-in-progress: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-  jobs:
-    deploy:
-      enviroment:
-        name: github-pages
-        url: ${{ steps.deployment.outputs.page_url }}
-      runs-on: ubuntu-latest
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
 
-      steps:
-        0:
-          name: checkout repo
-          uses: actions/checkout@v3
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-        1:
-          name: setup page
-          uses: actions/configure-pages@v5
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
-        2:
-          name: upload static files
-          uses: actions/upload-pages-artifact@v3
-          with:
-            path: .
+      - name: Upload static files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
 
-        3:
-        name: deploy to github pages
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        
-        
