@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Practice — GitHub Pages</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 36px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: #065f46;
+      color: #6ee7b7;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 10px; }
+    p { color: #94a3b8; line-height: 1.6; margin-bottom: 24px; }
+    button {
+      background: #3b82f6;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover { background: #2563eb; }
+    #status {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #38bdf8;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">CI/CD LIVE</span>
+    <h1>Deployed with GitHub Actions</h1>
+    <p>This static website is automatically built and deployed to GitHub Pages on every push.</p>
+    <button onclick="checkStatus()">Test Deployment</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    let clicks = 0;
+    function checkStatus() {
+      clicks++;
+      document.getElementById("status").textContent =
+        `Working smoothly! Button clicked ${clicks} time${clicks > 1 ? "s" : ""}.`;
+    }
+  </script>
+</body>
+</html>
