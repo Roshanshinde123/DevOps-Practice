@@ -10,7 +10,7 @@ const makeDefaultSemesters = (targetCgpa: number, hasActiveBacklog = false): Sem
   }));
 };
 
-const AARAV_SUBJECTS: SubjectMark[] = [
+const VEDANSH_SUBJECTS: SubjectMark[] = [
   { code: 'CS301', name: 'Data Structures & Algorithms', semester: 3, credits: 4, internalMarks: 37, externalMarks: 54, totalMarks: 91, maxMarks: 100, grade: 'O', status: 'Pass' },
   { code: 'CS304', name: 'Database Management Systems', semester: 4, credits: 4, internalMarks: 35, externalMarks: 51, totalMarks: 86, maxMarks: 100, grade: 'A+', status: 'Pass' },
   { code: 'CS402', name: 'Operating Systems', semester: 4, credits: 4, internalMarks: 34, externalMarks: 49, totalMarks: 83, maxMarks: 100, grade: 'A+', status: 'Pass' },
@@ -26,7 +26,7 @@ const RAW_STUDENTS: Array<Omit<StudentProfile, 'placementPreferences'>> = [
     id: 'stu-1',
     userId: 'usr-stu-1',
     prn: '202301040042',
-    name: 'Aarav Deshmukh',
+    name: 'Vedansh Mahajan',
     email: 'student@mitaoe.test',
     phone: '+91 98220 11401',
     dob: '2005-04-18',
@@ -45,9 +45,9 @@ const RAW_STUDENTS: Array<Omit<StudentProfile, 'placementPreferences'>> = [
     programmingLanguages: ['Java', 'TypeScript', 'Python', 'SQL'],
     frameworks: ['React', 'Spring Boot', 'Node.js', 'Tailwind CSS'],
     toolsList: ['Git', 'Docker', 'PostgreSQL', 'Postman', 'Linux'],
-    linkedinUrl: 'https://linkedin.com/in/aarav-deshmukh-demo',
-    githubUrl: 'https://github.com/aarav-deshmukh-demo',
-    portfolioUrl: 'https://aarav-mitaoe-demo.example.dev',
+    linkedinUrl: 'https://linkedin.com/in/vedansh-mahajan-demo',
+    githubUrl: 'https://github.com/vedansh-mahajan-demo',
+    portfolioUrl: 'https://vedansh-mitaoe-demo.example.dev',
     skills: [
       { id: 'sk-1', name: 'Java', category: 'Programming', proficiency: 'Advanced' },
       { id: 'sk-2', name: 'TypeScript', category: 'Programming', proficiency: 'Advanced' },
@@ -65,7 +65,7 @@ const RAW_STUDENTS: Array<Omit<StudentProfile, 'placementPreferences'>> = [
         description:
           'Built a conflict-free auditorium and lab booking system for MITAOE student chapters with role-based approvals and calendar exports.',
         technologies: ['React', 'TypeScript', 'Spring Boot', 'MySQL'],
-        githubUrl: 'https://github.com/aarav-deshmukh-demo/campus-scheduler',
+        githubUrl: 'https://github.com/vedansh-mahajan-demo/campus-scheduler',
         liveUrl: 'https://campus-scheduler-demo.example.dev',
         duration: 'Jan 2026 – Apr 2026',
       },
@@ -75,7 +75,7 @@ const RAW_STUDENTS: Array<Omit<StudentProfile, 'placementPreferences'>> = [
         description:
           'Designed an observability dashboard processing IoT lab sensor feeds with real-time threshold alerts and latency charts.',
         technologies: ['Python', 'FastAPI', 'React', 'Docker'],
-        githubUrl: 'https://github.com/aarav-deshmukh-demo/telemetry-monitor',
+        githubUrl: 'https://github.com/vedansh-mahajan-demo/telemetry-monitor',
         duration: 'Aug 2025 – Nov 2025',
       },
     ],
@@ -102,7 +102,7 @@ const RAW_STUDENTS: Array<Omit<StudentProfile, 'placementPreferences'>> = [
       {
         id: 'res-1',
         title: 'SDE Full-Stack Resume (2027 Campus)',
-        fileName: 'Aarav_Deshmukh_SDE_MITAOE_2027.pdf',
+        fileName: 'Vedansh_Mahajan_SDE_MITAOE_2027.pdf',
         fileSizeLabel: '248 KB',
         uploadedAt: '2026-11-18T10:15:00.000Z',
         isPrimary: true,
@@ -113,7 +113,7 @@ const RAW_STUDENTS: Array<Omit<StudentProfile, 'placementPreferences'>> = [
       {
         id: 'res-2',
         title: 'Backend & Cloud Systems Resume',
-        fileName: 'Aarav_Deshmukh_Backend_v1.pdf',
+        fileName: 'Vedansh_Mahajan_Backend_v1.pdf',
         fileSizeLabel: '221 KB',
         uploadedAt: '2026-10-04T15:30:00.000Z',
         isPrimary: false,
@@ -130,7 +130,7 @@ const RAW_STUDENTS: Array<Omit<StudentProfile, 'placementPreferences'>> = [
       { semester: 5, sgpa: 8.84, creditsEarned: 22, status: 'Passed' },
       { semester: 6, sgpa: 8.96, creditsEarned: 22, status: 'Passed' },
     ],
-    subjectMarks: AARAV_SUBJECTS,
+    subjectMarks: VEDANSH_SUBJECTS,
     backlogHistory: [],
     updatedAt: '2026-12-01T09:00:00.000Z',
   },
@@ -197,7 +197,7 @@ const RAW_STUDENTS: Array<Omit<StudentProfile, 'placementPreferences'>> = [
       },
     ],
     semesterResults: makeDefaultSemesters(9.42),
-    subjectMarks: AARAV_SUBJECTS.slice(0, 5),
+    subjectMarks: VEDANSH_SUBJECTS.slice(0, 5),
     backlogHistory: [],
     updatedAt: '2026-11-29T12:00:00.000Z',
   },
@@ -256,7 +256,7 @@ const RAW_STUDENTS: Array<Omit<StudentProfile, 'placementPreferences'>> = [
       },
     ],
     semesterResults: makeDefaultSemesters(8.15),
-    subjectMarks: AARAV_SUBJECTS.slice(0, 4),
+    subjectMarks: VEDANSH_SUBJECTS.slice(0, 4),
     backlogHistory: [
       {
         id: 'bl-301',

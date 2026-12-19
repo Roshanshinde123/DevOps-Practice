@@ -19,7 +19,7 @@ export const FRONTEND_TEST_ACCOUNTS: TestAccountRecord[] = [
     userId: 'usr-stu-1',
     email: 'student@mitaoe.test',
     password: 'Student@123',
-    name: 'Aarav Deshmukh',
+    name: 'Vedansh Mahajan',
     role: 'STUDENT',
   },
   {

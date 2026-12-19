@@ -4,7 +4,7 @@ import { DemoUser } from '@/types';
 export const DEMO_USERS: DemoUser[] = [
   {
     id: 'usr-stu-1',
-    name: 'Aarav Deshmukh',
+    name: 'Vedansh Mahajan',
     email: 'student@mitaoe.test',
     role: 'STUDENT',
     status: 'Active',

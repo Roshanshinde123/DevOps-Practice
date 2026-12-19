@@ -70,20 +70,9 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
     },
   ];
 
-  const sidebarHeader = (
-    <div className="rounded-2xl border border-[#A68B65]/40 bg-[#172B4D] p-3 text-white shadow-sm">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-[#D8C3A5]">
-        System Administration
-      </p>
-      <p className="mt-0.5 text-sm font-bold text-white">{currentUser?.name}</p>
-      <p className="text-[11px] text-[#D8D2C7]">SUPER ADMIN • {dataset.settings.academicCycle}</p>
-    </div>
-  );
-
   return (
     <PortalShell
       navItems={navItems}
-      sidebarHeader={sidebarHeader}
       brandSubtitle="System Governance & Institutional Control"
       headerVariant="admin"
       notificationsPath="/admin/notifications"

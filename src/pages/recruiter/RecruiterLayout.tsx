@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useDemoData } from '@/context/DemoDataContext';
-import { Badge } from '@/components/common/Badge';
 import { PortalShell, SidebarNavItem } from '@/components/layout/PortalShell';
 
 export const RecruiterLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -81,30 +80,9 @@ export const RecruiterLayout: React.FC<{ children: React.ReactNode }> = ({ child
     },
   ];
 
-  const sidebarHeader = company ? (
-    <div className="space-y-2.5">
-      <div className="flex items-center gap-3">
-        <img
-          src={company.logoUrl || '/img/companies/company-placeholder.png'}
-          alt={company.name}
-          className="h-10 w-10 rounded-xl border border-[#D8D2C7] bg-white p-1 object-contain shadow-sm"
-        />
-        <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[#172B4D]">{company.name}</p>
-          <p className="truncate text-[11px] text-[#858585]">{company.industry}</p>
-        </div>
-      </div>
-      <div className="flex items-center justify-between rounded-xl border border-[#D8D2C7] bg-[#F7F5F0]/90 px-2.5 py-1.5 text-[11px]">
-        <span className="font-semibold text-[#52677F]">Verification:</span>
-        <Badge status={company.verificationStatus}>{company.verificationStatus}</Badge>
-      </div>
-    </div>
-  ) : null;
-
   return (
     <PortalShell
       navItems={navItems}
-      sidebarHeader={sidebarHeader}
       brandSubtitle="Corporate Recruiter Portal"
       headerVariant="recruiter"
       notificationsPath="/recruiter/notifications"

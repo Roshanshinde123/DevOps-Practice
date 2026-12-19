@@ -94,7 +94,7 @@ Use any of the following pre-configured accounts on `/login` (passwords are vali
 
 | Role | Email | Password | Redirect Route | Assigned Holder |
 | --- | --- | --- | --- | --- |
-| **Student** | `student@mitaoe.test` | `Student@123` | `/student/dashboard` | Aarav Deshmukh (Computer Engg.) |
+| **Student** | `student@mitaoe.test` | `Student@123` | `/student/dashboard` | Vedansh Mahajan (Computer Engg.) |
 | **Faculty** | `faculty@mitaoe.test` | `Faculty@123` | `/faculty/dashboard` | Dr. Amit Patil (CSE Coordinator) |
 | **Recruiter** | `recruiter@mitaoe.test` | `Recruiter@123` | `/recruiter/dashboard` | Priya Nair (Nexora Cloud Systems) |
 | **TPO** | `tpo@mitaoe.test` | `TPO@123` | `/tpo/dashboard` | Dr. Rajendra Patil (Head, T&P Cell) |

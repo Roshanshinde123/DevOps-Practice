@@ -16,7 +16,7 @@ import {
   INITIAL_RECOMMENDATIONS,
 } from './facultyAndOps';
 
-export const SEED_VERSION = '2.0.0';
+export const SEED_VERSION = '2.0.1';
 
 export function createInitialDemoDataset(): DemoDataset {
   return structuredClone({

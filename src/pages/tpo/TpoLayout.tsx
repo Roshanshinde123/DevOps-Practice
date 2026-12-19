@@ -63,20 +63,9 @@ export const TpoLayout: React.FC<{ children: React.ReactNode }> = ({ children })
     },
   ];
 
-  const sidebarHeader = (
-    <div className="rounded-2xl border border-[#D8D2C7] bg-[#F7F5F0]/90 p-3 shadow-sm">
-      <p className="text-[11px] font-bold uppercase tracking-wider text-[#A68B65]">
-        Placement Office
-      </p>
-      <p className="mt-0.5 text-sm font-bold text-[#172B4D]">{currentUser?.name}</p>
-      <p className="text-[11px] text-[#52677F]">MITAOE Alandi • {dataset.settings.academicCycle}</p>
-    </div>
-  );
-
   return (
     <PortalShell
       navItems={navItems}
-      sidebarHeader={sidebarHeader}
       brandSubtitle="Training & Placement Governance Console"
       headerVariant="tpo"
       notificationsPath="/tpo/notifications"

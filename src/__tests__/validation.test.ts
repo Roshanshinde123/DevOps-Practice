@@ -31,7 +31,6 @@ import {
 describe('Input Validation Utilities', () => {
   it('validates person names strictly (letters and spaces only)', () => {
     expect(validatePersonName('Vedansh Mahajan')).toBeUndefined();
-    expect(validatePersonName('Aarav Deshmukh')).toBeUndefined();
 
     expect(validatePersonName('')).toBeDefined();
     expect(validatePersonName('   ')).toBeDefined();

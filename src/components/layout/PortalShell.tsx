@@ -48,7 +48,6 @@ export interface SidebarNavItem {
 
 interface PortalShellProps {
   navItems: SidebarNavItem[];
-  sidebarHeader?: React.ReactNode;
   rightPanel?: React.ReactNode;
   brandSubtitle?: string;
   headerVariant?: 'student' | 'faculty' | 'recruiter' | 'tpo' | 'admin';
@@ -75,7 +74,6 @@ const ROLE_PRELOADER_TITLE: Record<string, string> = {
 
 export const PortalShell: React.FC<PortalShellProps> = ({
   navItems,
-  sidebarHeader,
   rightPanel,
   brandSubtitle = 'MITAOE Placement Portal',
   headerVariant = 'student',
@@ -170,10 +168,32 @@ export const PortalShell: React.FC<PortalShellProps> = ({
     navigate('/login');
   };
 
-  const handleOpenTpoSupport = () => {
-    const tpoRecipient = messageRecipients.find((u) => u.role === 'TPO');
-    if (tpoRecipient) {
-      setMsgRecipientId(tpoRecipient.id);
+  const isAdminPortal = headerVariant === 'admin' || currentUser?.role === 'SUPER_ADMIN';
+  const isTpoPortal = headerVariant === 'tpo' || currentUser?.role === 'TPO';
+
+  const supportConfig = isAdminPortal
+    ? null
+    : isTpoPortal
+    ? {
+        targetRole: 'SUPER_ADMIN' as const,
+        buttonLabel: 'Contact Super Admin',
+        title: 'Need Assistance? Contact Super Admin',
+        description:
+          'Having trouble with the portal or system settings? Get help from the Super Admin.',
+      }
+    : {
+        targetRole: 'TPO' as const,
+        buttonLabel: 'Contact TPO',
+        title: 'Need Assistance? Contact TPO',
+        description:
+          'Having trouble with placements or your account? Get help from the Training & Placement Office.',
+      };
+
+  const handleOpenSupport = () => {
+    if (!supportConfig) return;
+    const recipient = messageRecipients.find((u) => u.role === supportConfig.targetRole);
+    if (recipient) {
+      setMsgRecipientId(recipient.id);
     }
     setNotifOpen(false);
     setProfileMenuOpen(false);
@@ -181,14 +201,16 @@ export const PortalShell: React.FC<PortalShellProps> = ({
     setMessagesOpen(true);
   };
 
-  const renderSupportCard = (isCompact: boolean) =>
-    isCompact ? (
+  const renderSupportCard = (isCompact: boolean) => {
+    if (!supportConfig) return null;
+
+    return isCompact ? (
       <div className="mt-auto px-2.5 pb-3 pt-2">
         <button
           type="button"
-          onClick={handleOpenTpoSupport}
-          title="Need Assistance? Contact TPO"
-          aria-label="Need Assistance? Contact TPO"
+          onClick={handleOpenSupport}
+          title={supportConfig.title}
+          aria-label={supportConfig.title}
           className="flex w-full cursor-pointer items-center justify-center rounded-xl border border-[#D8D2C7] bg-white/95 p-2.5 text-[#172B4D] shadow-sm transition-colors duration-200 hover:border-[#0891B2]/40 hover:bg-[#F7F5F0]"
         >
           <Headset className="h-4 w-4 text-[#172B4D]" />
@@ -215,22 +237,22 @@ export const PortalShell: React.FC<PortalShellProps> = ({
               We&apos;re here to help.
             </p>
             <p className="mt-2 text-[11px] leading-relaxed text-[#52677F]">
-              Having trouble with placements or your account? Get help from the Training &amp;
-              Placement Office.
+              {supportConfig.description}
             </p>
           </div>
 
           <button
             type="button"
-            onClick={handleOpenTpoSupport}
+            onClick={handleOpenSupport}
             className="group mt-3 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#172B4D] px-3 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#1E3A68] focus:outline-none focus:ring-2 focus:ring-[#0891B2]/40"
           >
-            <span>Contact TPO</span>
+            <span>{supportConfig.buttonLabel}</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         </div>
       </div>
     );
+  };
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
@@ -562,9 +584,6 @@ export const PortalShell: React.FC<PortalShellProps> = ({
             className="hidden lg:flex lg:shrink-0 lg:flex-col border-r border-[#D8D2C7]/90 bg-white/90 backdrop-blur-sm"
           >
             <div className="sticky top-16 flex min-h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] flex-col overflow-y-auto overflow-x-hidden">
-              {!collapsed && sidebarHeader && (
-                <div className="border-b border-[#D8D2C7]/80 p-4">{sidebarHeader}</div>
-              )}
               {renderNavLinks(collapsed, 'desktop')}
               {renderSupportCard(collapsed)}
             </div>
@@ -605,9 +624,6 @@ export const PortalShell: React.FC<PortalShellProps> = ({
                     </button>
                   </div>
                   <div className="flex flex-1 flex-col overflow-y-auto">
-                    {sidebarHeader && (
-                      <div className="border-b border-[#D8D2C7]/80 p-4">{sidebarHeader}</div>
-                    )}
                     {renderNavLinks(false, 'mobile', () => setMobileMenuOpen(false))}
                     {renderSupportCard(false)}
                   </div>

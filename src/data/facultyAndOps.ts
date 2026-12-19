@@ -126,7 +126,7 @@ export const INITIAL_MESSAGES: PortalMessage[] = [
     senderName: 'Dr. Rajendra Patil',
     senderRole: 'TPO',
     recipientUserId: 'usr-stu-1',
-    recipientName: 'Aarav Deshmukh',
+    recipientName: 'Vedansh Mahajan',
     subject: 'Interview Room Confirmation – Kinetix Robotics',
     body: 'Your Technical Architecture round with Kinetix Robotics is confirmed in MITAOE Placement Wing Room B-204. Please arrive 15 minutes early.',
     isRead: false,

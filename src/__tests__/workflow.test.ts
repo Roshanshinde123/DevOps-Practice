@@ -75,9 +75,9 @@ describe('MITAOE Placement Portal – Cross-Role Business Workflow & Guardrails'
     const sdeDrive = drives.find((d) => d.id === 'drive-1')!;
     const mechEntcDrive = drives.find((d) => d.id === 'drive-3')!;
 
-    const aarav = mockStudentService.getStudentById('stu-1')!;
-    expect(mockDriveService.evaluateEligibility(aarav, sdeDrive).status).toBe('ELIGIBLE');
-    expect(mockDriveService.evaluateEligibility(aarav, mechEntcDrive).status).toBe('NOT_ELIGIBLE');
+    const vedansh = mockStudentService.getStudentById('stu-1')!;
+    expect(mockDriveService.evaluateEligibility(vedansh, sdeDrive).status).toBe('ELIGIBLE');
+    expect(mockDriveService.evaluateEligibility(vedansh, mechEntcDrive).status).toBe('NOT_ELIGIBLE');
 
     const ishaWithBacklog = mockStudentService.getStudentById('stu-6')!;
     expect(mockDriveService.evaluateEligibility(ishaWithBacklog, sdeDrive).status).toBe('NOT_ELIGIBLE');
@@ -89,21 +89,21 @@ describe('MITAOE Placement Portal – Cross-Role Business Workflow & Guardrails'
   });
 
   it('supports student profile, skill, project, resume, and simulated analysis CRUD', () => {
-    const aarav = mockStudentService.getStudentById('stu-1')!;
-    mockStudentService.saveSkill(aarav.id, {
+    const vedansh = mockStudentService.getStudentById('stu-1')!;
+    mockStudentService.saveSkill(vedansh.id, {
       name: 'Kubernetes',
       category: 'Tools',
       proficiency: 'Intermediate',
     });
-    mockStudentService.saveProject(aarav.id, {
+    mockStudentService.saveProject(vedansh.id, {
       title: 'Placement Workflow Tester',
       description: 'Automated test suite',
       technologies: ['TypeScript', 'Vitest'],
       duration: 'Dec 2026',
     });
-    mockStudentService.uploadResume(aarav.id, {
+    mockStudentService.uploadResume(vedansh.id, {
       title: 'Cloud Resume v3',
-      fileName: 'Aarav_Cloud_v3.pdf',
+      fileName: 'Vedansh_Cloud_v3.pdf',
       fileSizeLabel: '180 KB',
       isPrimary: true,
       targetRole: 'Cloud Engineer',
@@ -271,12 +271,12 @@ describe('MITAOE Placement Portal – Cross-Role Business Workflow & Guardrails'
 
     // STEP 3: STUDENT checks eligibility, applies, and duplicate apply is prevented
     const stuUser = mockAuthService.login('student@mitaoe.test', 'Student@123').user!;
-    const aarav = mockStudentService.getProfile(stuUser.id)!;
-    const app = mockApplicationService.applyForDrive(stuUser, aarav.id, publishedDrive.id);
+    const vedansh = mockStudentService.getProfile(stuUser.id)!;
+    const app = mockApplicationService.applyForDrive(stuUser, vedansh.id, publishedDrive.id);
     expect(app.status).toBe('Applied');
 
     expect(() =>
-      mockApplicationService.applyForDrive(stuUser, aarav.id, publishedDrive.id)
+      mockApplicationService.applyForDrive(stuUser, vedansh.id, publishedDrive.id)
     ).toThrow(/Duplicate application prevented/);
 
     // STEP 4: RECRUITER shortlists student & schedules interview
@@ -295,7 +295,7 @@ describe('MITAOE Placement Portal – Cross-Role Business Workflow & Guardrails'
       date: '2026-12-20',
       time: '10:00 AM',
       mode: 'Online',
-      locationOrLink: 'https://meet.nexoracloud.example.test/aarav',
+      locationOrLink: 'https://meet.nexoracloud.example.test/vedansh',
       instructions: 'Live coding round',
     });
     expect(interview.status).toBe('Scheduled');
@@ -303,7 +303,7 @@ describe('MITAOE Placement Portal – Cross-Role Business Workflow & Guardrails'
     // STEP 5: STUDENT receives notification and sees scheduled interview
     const stuNotifs = mockNotificationService.listForUser(stuUser.id);
     expect(stuNotifs.some((n) => n.category === 'INTERVIEW')).toBe(true);
-    const stuInterviews = mockRecruitmentService.listInterviewsForStudent(aarav.id);
+    const stuInterviews = mockRecruitmentService.listInterviewsForStudent(vedansh.id);
     expect(stuInterviews.some((i) => i.id === interview.id)).toBe(true);
 
     // STEP 6: RECRUITER records interview result, selects student & publishes offer

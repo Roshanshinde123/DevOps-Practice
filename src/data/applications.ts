@@ -98,7 +98,7 @@ export const INITIAL_APPLICATIONS: Application[] = [
     ],
   },
 
-  // Drive 2: Kinetix Full-Stack Telemetry (comp-2) — 5 applications (including Aarav stu-1)
+  // Drive 2: Kinetix Full-Stack Telemetry (comp-2) — 5 applications (including Vedansh stu-1)
   {
     id: 'app-6',
     studentId: 'stu-1',
@@ -113,7 +113,7 @@ export const INITIAL_APPLICATIONS: Application[] = [
     appliedAt: '2026-10-27T11:15:00.000Z',
     updatedAt: '2026-11-30T10:00:00.000Z',
     statusHistory: [
-      { id: 'ah-601', status: 'Applied', note: 'Submitted application with primary resume.', updatedBy: 'Aarav Deshmukh', timestamp: '2026-10-27T11:15:00.000Z' },
+      { id: 'ah-601', status: 'Applied', note: 'Submitted application with primary resume.', updatedBy: 'Vedansh Mahajan', timestamp: '2026-10-27T11:15:00.000Z' },
       { id: 'ah-602', status: 'Under Review', note: 'Application opened by Kinetix recruitment.', updatedBy: 'Vikramaditya Menon', timestamp: '2026-11-02T09:40:00.000Z' },
       { id: 'ah-603', status: 'Shortlisted', note: 'Cleared full-stack take-home evaluation.', updatedBy: 'Vikramaditya Menon', timestamp: '2026-11-18T16:30:00.000Z' },
       { id: 'ah-604', status: 'Technical Interview', note: 'Scheduled Technical Interview Round 1.', updatedBy: 'Vikramaditya Menon', timestamp: '2026-11-30T10:00:00.000Z' },
@@ -232,7 +232,7 @@ export const INITIAL_APPLICATIONS: Application[] = [
     ],
   },
 
-  // Drive 6: Kinetix Graduate Software Trainee (Closed) — 3 applications (Aarav has a Released Offer here to demo Offer Response!)
+  // Drive 6: Kinetix Graduate Software Trainee (Closed) — 3 applications (Vedansh has a Released Offer here to demo Offer Response!)
   {
     id: 'app-13',
     studentId: 'stu-1',
@@ -247,7 +247,7 @@ export const INITIAL_APPLICATIONS: Application[] = [
     appliedAt: '2026-09-25T10:00:00.000Z',
     updatedAt: '2026-11-14T15:00:00.000Z',
     statusHistory: [
-      { id: 'ah-1301', status: 'Applied', note: 'Submitted early cohort application.', updatedBy: 'Aarav Deshmukh', timestamp: '2026-09-25T10:00:00.000Z' },
+      { id: 'ah-1301', status: 'Applied', note: 'Submitted early cohort application.', updatedBy: 'Vedansh Mahajan', timestamp: '2026-09-25T10:00:00.000Z' },
       { id: 'ah-1302', status: 'Shortlisted', note: 'Shortlisted in coding round.', updatedBy: 'Vikramaditya Menon', timestamp: '2026-10-08T14:00:00.000Z' },
       { id: 'ah-1303', status: 'Selected', note: 'Cleared final interview panel.', updatedBy: 'Vikramaditya Menon', timestamp: '2026-11-08T16:30:00.000Z' },
       { id: 'ah-1304', status: 'Offer Released', note: 'Offer published for Graduate Software Trainee (₹7.8 LPA).', updatedBy: 'Vikramaditya Menon', timestamp: '2026-11-14T15:00:00.000Z' },
